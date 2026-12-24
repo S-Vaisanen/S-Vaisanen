@@ -7,7 +7,7 @@
 <part-list><score-part id="P1"><part-name>Piano</part-name><score-instrument id="P1-I1"><instrument-name>Piano</instrument-name></score-instrument><midi-instrument id="P1-I1"><midi-channel>1</midi-channel><midi-program>1</midi-program></midi-instrument></score-part></part-list>
 <part id="P1">
 <measure number="1">
-<attributes><divisions>4</divisions><key><fifths>7</fifths><mode>major</mode></key><time symbol="common"><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes><direction placement="above"><direction-type><metronome parentheses="yes"><beat-unit>quarter</beat-unit><per-minute>100</per-minute></metronome></direction-type><staff>1</staff><sound tempo="100"/></direction>
+<attributes><divisions>4</divisions><key><fifths>7</fifths><mode>major</mode></key><time symbol="common"><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes><direction placement="above"><direction-type><metronome parentheses="yes"><beat-unit>quarter</beat-unit><per-minute>90</per-minute></metronome></direction-type><staff>1</staff><sound tempo="90"/></direction>
 <forward><duration>16</duration><voice>1</voice><staff>1</staff></forward>
 <backup><duration>16</duration></backup>
 <note><rest/><duration>4</duration><voice>2</voice><type>quarter</type><staff>1</staff></note>

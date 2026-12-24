@@ -1,9 +1,9 @@
 \version "2.25.12"
-#(set-global-staff-size 19)
+#(set-global-staff-size 19.6)
 \paper {
   #(set-paper-size "a4")
-  top-margin = 13\mm bottom-margin = 13\mm left-margin = 14\mm right-margin = 14\mm
-  indent = 9\mm page-count = 4 system-count = 19
+  top-margin = 12\mm bottom-margin = 14\mm left-margin = 15\mm right-margin = 13\mm
+  indent = 8\mm
   ragged-last-bottom = ##f ragged-bottom = ##f ragged-last = ##f
   print-page-number = ##t print-first-page-number = ##f
   oddHeaderMarkup = \markup \fill-line { \null \if \should-print-page-number \fontsize #-1 \fromproperty #'page:page-number-string }
@@ -11,15 +11,18 @@
   tagline = ##f
   system-system-spacing = #'((basic-distance . 15) (minimum-distance . 10) (padding . 2.5) (stretchability . 14))
   markup-system-spacing.padding = #3
+  last-bottom-spacing = #'((basic-distance . 1) (minimum-distance . 0) (padding . 1) (stretchability . 0))
+  top-system-spacing = #'((basic-distance . 7) (minimum-distance . 5) (padding . 1.5) (stretchability . 0))
 }
 \header {
   title = \markup \fontsize #1.2 \normal-weight "Fugue in C-sharp Major"
   subtitle = \markup \normal-weight \italic "À 3 voix"
   subsubtitle = \markup \normal-weight "On a subject by Johann Sebastian Bach, BWV 848"
   composer = \markup \right-column \fontsize #-1 { "Subject: J. S. Bach (1685–1750)" "New composition: Claude, 2026" }
-  poet = \markup \fontsize #-1 "(♩ = 100)"
+  poet = \markup \fontsize #-1 "(♩ = 90)"
   copyright = ##f
 }
+breaks = { \repeat unfold 3 { \repeat unfold 3 { s1*3 \break } s1*3 \pageBreak } \repeat unfold 4 { s1*3 \break } s1*3 }
 global = { \key cis \major \time 4/4 }
 sop = { \voiceOne 
   % 1
@@ -233,9 +236,9 @@ bas = { \voiceTwo
   % 2
   \oneVoice R1 
   % 3
-  \voiceTwo R1 
+  \voiceTwo \once \override MultiMeasureRest.staff-position = #0 R1 
   % 4
-  \voiceTwo R1 
+  \voiceTwo \once \override MultiMeasureRest.staff-position = #0 R1 
   % 5
   \oneVoice R1 
   % 6
@@ -285,7 +288,7 @@ bas = { \voiceTwo
   % 28
   \voiceTwo fis,4 r4 r2 
   % 29
-  \voiceTwo R1 
+  \voiceTwo \once \override MultiMeasureRest.staff-position = #0 R1 
   % 30
   \oneVoice r4 r8 ais,8 b,16 ais,16 gis,16 ais,16 fis8 dis8 
   % 31
@@ -331,8 +334,8 @@ bas = { \voiceTwo
   % 51
   \oneVoice <cis, cis>1  }
 \score {
-  \new PianoStaff \with { \override StaffGrouper.staff-staff-spacing = #'((basic-distance . 11) (minimum-distance . 9) (padding . 1.2) (stretchability . 8)) } <<
-    \new Staff = "up" << \clef treble \global \new Voice = "s" \sop \new Voice = "a" \alt >>
+  \new PianoStaff \with { \override StaffGrouper.staff-staff-spacing = #'((basic-distance . 11.5) (minimum-distance . 9) (padding . 1.2) (stretchability . 9)) } <<
+    \new Staff = "up" << \clef treble \global \new Voice = "breaks" \breaks \new Voice = "s" \sop \new Voice = "a" \alt >>
     \new Staff = "down" << \clef bass \global \new Voice = "b" \bas >>
   >>
   \layout {
@@ -340,7 +343,7 @@ bas = { \voiceTwo
       \override BarNumber.font-size = #-2
       \override SpacingSpanner.common-shortest-duration = #(ly:make-moment 1/16)
     }
-    \context { \Staff \accidentalStyle modern-voice-cautionary \override AccidentalCautionary.font-size = #-3 }
+    \context { \Staff \accidentalStyle modern-cautionary \override AccidentalCautionary.font-size = #-3 }
     \context { \Voice \override Beam.auto-knee-gap = #6 }
   }
 }

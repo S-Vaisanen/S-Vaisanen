@@ -58,7 +58,7 @@ for v in 'SAB':
             beams[(v,i)]=s
 for bar in range(bars):
     out.append(f'<measure number="{bar+1}">')
-    if bar==0: out.append('<attributes><divisions>4</divisions><key><fifths>7</fifths><mode>major</mode></key><time symbol="common"><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes><direction placement="above"><direction-type><metronome parentheses="yes"><beat-unit>quarter</beat-unit><per-minute>100</per-minute></metronome></direction-type><staff>1</staff><sound tempo="100"/></direction>')
+    if bar==0: out.append('<attributes><divisions>4</divisions><key><fifths>7</fifths><mode>major</mode></key><time symbol="common"><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes><direction placement="above"><direction-type><metronome parentheses="yes"><beat-unit>quarter</beat-unit><per-minute>90</per-minute></metronome></direction-type><staff>1</staff><sound tempo="90"/></direction>')
     for v in 'SAB':
         if v!='S': out.append('<backup><duration>16</duration></backup>')
         if v=='S' and bar<2: out.append('<forward><duration>16</duration><voice>1</voice><staff>1</staff></forward>');continue
