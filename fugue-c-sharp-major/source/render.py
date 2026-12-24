@@ -23,7 +23,7 @@ def tone(m,l):
     return rc[(m,l)]
 END=sec(bars*16)+7.2; out=np.zeros((int(END*SR),2),'float32'); T0=.35
 for a,b,m,vel,v in ev:
-    l=next(l for l,hi in LAY if vel<=hi); last=a==(bars-1)*16
+    l=next(l for l,hi in LAY if vel<=hi); last=a>=(bars-1)*16-.4
     g=10**((32*np.log10(vel/70)-lev[l]-26)/20)
     x=tone(m,l); on=sec(a); off=sec(b) if not last else sec(bars*16)+5.2
     n=int((off-on)*SR); tau=(.075 if m<55 else .055 if m<70 else .045)*(3 if last else 1)
